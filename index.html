@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Official Outcome & Intellectual Property Registry</title>
+<meta name="description" content="Secure, transparent, and legally compliant registration for clinical outcomes, research, intellectual property, and copyright protection.">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { line-height: 1.6; color: #333; background: #f8f9fa; scroll-behavior: smooth; }
+
+/* Navbar */
+.navbar { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); padding: 15px 5%; position: sticky; top: 0; box-shadow: 0 2px 15px rgba(0,0,0,0.08); z-index: 100; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #f39c12; }
+.logo { font-size: 1.5rem; font-weight: 800; color: #2c3e50; letter-spacing: -0.5px; display: flex; align-items: center; gap: 10px; }
+.logo-icon { background: #f39c12; color: white; width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.nav-links { display: flex; gap: 25px; list-style: none; }
+.nav-links a { text-decoration: none; color: #2c3e50; font-weight: 600; transition: 0.3s; font-size: 0.95rem; }
+.nav-links a:hover { color: #f39c12; }
+
+/* Hamburger */
+.hamburger { display: none; flex-direction: column; cursor: pointer; gap: 5px; padding: 8px; }
+.hamburger span { width: 28px; height: 3px; background: #2c3e50; border-radius: 3px; transition: all 0.3s ease; }
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(8px, 8px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%); color: white; padding: 90px 5%; text-align: center; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="none" stroke="rgba(243,156,18,0.1)" stroke-width="1"/></svg>'); opacity: 0.5; }
+.hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+.hero h1 { font-size: 2.8rem; margin-bottom: 20px; font-weight: 800; color: #fff; }
+.hero p { font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; line-height: 1.8; }
+.owner-badge { display: inline-block; background: rgba(243, 156, 18, 0.2); border: 1px solid #f39c12; color: #f39c12; padding: 8px 20px; border-radius: 25px; font-weight: 700; font-size: 0.9rem; margin-top: 15px; letter-spacing: 0.5px; }
+
+/* Sections */
+section { padding: 80px 5%; }
+.section-title { text-align: center; font-size: 2.2rem; color: #2c3e50; margin-bottom: 15px; font-weight: 800; }
+.section-subtitle { text-align: center; color: #666; margin-bottom: 50px; font-size: 1.1rem; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+/* Services Grid */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+.service-card { background: white; padding: 35px 25px; border-radius: 16px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: all 0.4s ease; border-top: 4px solid #3498db; position: relative; overflow: hidden; }
+.service-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,0,0,0.1); border-top-color: #f39c12; }
+.service-icon { font-size: 3rem; margin-bottom: 15px; display: block; }
+.service-card h3 { color: #2c3e50; margin-bottom: 12px; font-size: 1.3rem; font-weight: 700; }
+.service-card p { color: #666; line-height: 1.7; font-size: 0.95rem; }
+
+/* How It Works */
+.how-it-works { background: #f1f5f9; }
+.steps-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; max-width: 1100px; margin: 0 auto; }
+.step { background: white; padding: 30px 25px; border-radius: 16px; text-align: center; flex: 1; min-width: 220px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative; }
+.step-number { background: #f39c12; color: white; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 800; margin: 0 auto 15px; }
+.step h4 { color: #2c3e50; margin-bottom: 10px; font-size: 1.1rem; }
+.step p { color: #666; font-size: 0.9rem; }
+
+/* Registration Form */
+.registry-form-section { background: linear-gradient(to bottom, #ffffff, #f8f9fa); }
+.form-container { max-width: 700px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.08); border: 1px solid rgba(0,0,0,0.05); }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 700; color: #2c3e50; font-size: 0.95rem; }
+.form-group input, .form-group select, .form-group textarea { width: 100%; padding: 13px; border: 2px solid #e8ecf1; border-radius: 10px; font-size: 1rem; transition: all 0.3s ease; background: #fafbfc; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #f39c12; background: white; box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.1); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+/* Consent */
+.consent-box { background: #f8f9fa; border: 1px solid #e8ecf1; border-radius: 10px; padding: 20px; margin-bottom: 25px; }
+.consent-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; cursor: pointer; }
+.consent-item:last-child { margin-bottom: 0; }
+.consent-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: #f39c12; cursor: pointer; flex-shrink: 0; }
+.consent-item span { font-size: 0.9rem; color: #444; line-height: 1.5; }
+.consent-item strong { color: #2c3e50; }
+.mandatory-star { color: #e74c3c; font-weight: bold; margin-left: 3px; }
+
+.submit-btn { width: 100%; padding: 16px; background: linear-gradient(135deg, #f39c12, #e67e22); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: 800; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3); }
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4); }
+
+/* Footer */
+footer { background: #1a252f; color: white; padding: 50px 5% 25px; text-align: center; }
+footer h3 { margin-bottom: 15px; font-size: 1.4rem; }
+.footer-info { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin: 20px 0; }
+.footer-info div { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; opacity: 0.9; }
+.legal-notice { max-width: 800px; margin: 20px auto 0; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hamburger { display: flex; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .nav-links.active { display: flex; }
+  .nav-links li { width: 100%; border-bottom: 1px solid #f0f0f0; }
+  .nav-links a { display: block; padding: 15px 10px; }
+  .hero h1 { font-size: 2rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-container { padding: 25px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">
+    <div class="logo-icon">📜</div>
+    <div>Outcome<span style="color: #f39c12;">Registry</span></div>
+  </div>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#register">Register Now</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Official Outcome & Intellectual Property Registry</h1>
+    <p>Protecting innovation, documenting clinical outcomes, and securing your intellectual property with legally compliant, transparent, and immutable registration protocols.</p>
+    <div class="owner-badge">🔒 Official Domain & Registry Owned by: Dr. [Your Name]</div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <h2 class="section-title">Registry Services</h2>
+  <p class="section-subtitle">Comprehensive legal and administrative frameworks to protect your work and validate your outcomes.</p>
+  
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">⚖️</div>
+      <h3>Intellectual Property (IP) Act Registration</h3>
+      <p>Secure patents, trademarks, and proprietary clinical protocols under the national Intellectual Property Act. Establish legal ownership of your innovations.</p>
+    </div>
+    
+    <div class="service-card">
+      <div class="service-icon">©️</div>
+      <h3>Copyright Registration</h3>
+      <p>Protect original research papers, educational content, software code, therapeutic frameworks, and published materials from unauthorized use or plagiarism.</p>
+    </div>
+    
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Clinical Outcome Registry</h3>
+      <p>A secure, anonymized, and standardized database for logging, tracking, and validating functional medicine outcomes for research and audit purposes.</p>
+    </div>
+    
+    <div class="service-card">
+      <div class="service-icon">🌐</div>
+      <h3>Domain & Digital Asset Verification</h3>
+      <p>Official registry confirmation verifying that the domain name and associated digital assets are legally registered and operated under the founder's name.</p>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works" id="process">
+  <h2 class="section-title">Simple & Workable Process</h2>
+  <p class="section-subtitle">A streamlined, transparent, and easily manageable workflow for all registrations.</p>
+  
+  <div class="steps-container">
+    <div class="step">
+      <div class="step-number">1</div>
+      <h4>Submit Details</h4>
+      <p>Fill out the secure registration form with your work, outcome, or IP details.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">2</div>
+      <h4>Verification</h4>
+      <p>Our team reviews the submission for completeness, originality, and compliance.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">3</div>
+      <h4>Legal Documentation</h4>
+      <p>Preparation of official affidavits, copyright forms, or IP application drafts.</p>
+    </div>
+    <div class="step">
+      <div class="step-number">4</div>
+      <h4>Certificate Issuance</h4>
+      <p>Receive a digitally signed, timestamped registry certificate for your records.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Registration Form -->
+<section class="registry-form-section" id="register">
+  <h2 class="section-title">Initiate Registration</h2>
+  <p class="section-subtitle">Fill the form below to start your IP, Copyright, or Outcome Registry process. We will contact you within 24 hours.</p>
+  
+  <div class="form-container">
+    <form id="registryForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Legal Name *</label>
+          <input type="text" id="fullName" required placeholder="As per official ID">
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="email" required placeholder="your@email.com">
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="phone" required placeholder="10-digit mobile" pattern="[0-9]{10}">
+        </div>
+        <div class="form-group">
+          <label>Registration Type *</label>
+          <select id="regType" required>
+            <option value="">Select type</option>
+            <option value="IP Act Registration">Intellectual Property (IP) Act Registration</option>
+            <option value="Copyright Registration">Copyright Registration</option>
+            <option value="Clinical Outcome Registry">Clinical Outcome Registry</option>
+            <option value="Domain/Asset Verification">Domain & Asset Verification</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Title of Work / Outcome / Asset *</label>
+        <input type="text" id="title" required placeholder="e.g., 'Neuro Functional Protocol v1.0' or 'Research Paper Title'">
+      </div>
+      
+      <div class="form-group">
+        <label>Brief Description & Purpose *</label>
+        <textarea id="description" required placeholder="Describe the work, clinical outcome, or asset you wish to register and its intended purpose..."></textarea>
+      </div>
+
+      <!-- Consent -->
+      <div class="consent-box">
+        <div class="consent-item">
+          <input type="checkbox" id="accuracyConsent" required>
+          <span>I confirm that all information and submitted materials are original and accurate.<span class="mandatory-star">*</span></span>
+        </div>
+        <div class="consent-item">
+          <input type="checkbox" id="privacyConsent" required>
+          <span>I agree to the privacy policy and consent to secure data handling for registration purposes.<span class="mandatory-star">*</span></span>
+        </div>
+        <div class="consent-item">
+          <input type="checkbox" id="legalConsent" required>
+          <span>I understand this form is an initial inquiry and not a legally binding registration until official documentation is completed.<span class="mandatory-star">*</span></span>
+        </div>
+      </div>
+      
+      <button type="submit" class="submit-btn">📜 Submit Registration Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact">
+  <h3>Outcome & Intellectual Property Registry</h3>
+  <div class="footer-info">
+    <div>📞 +91 94604 78368</div>
+    <div>✉️ registry@neurophysio.com</div>
+    <div>🕐 Mon-Sat: 9 AM - 6 PM</div>
+  </div>
+  
+  <div class="legal-notice">
+    <strong>Legal Notice:</strong> This domain and registry platform are officially registered and operated under the name of Dr. [Your Name]. All intellectual property, clinical outcomes, and digital assets documented herein are protected under applicable national and international copyright and intellectual property laws. Unauthorized reproduction, distribution, or misuse of registered materials is strictly prohibited and subject to legal action.
+  </div>
+  
+  <p style="margin-top:25px; opacity:0.6; font-size: 0.85rem;">© 2026 Outcome Registry. All rights reserved. | Secured & Verified Platform</p>
+</footer>
+
+<script>
+// Hamburger Menu
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('active');
+});
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('active');
+  });
+});
+
+// Form Submit Handler
+document.getElementById('registryForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  
+  const fullName = document.getElementById('fullName').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  const regType = document.getElementById('regType').value;
+  const title = document.getElementById('title').value;
+  const description = document.getElementById('description').value;
+  
+  const accuracy = document.getElementById('accuracyConsent').checked ? "✅" : "❌";
+  const privacy = document.getElementById('privacyConsent').checked ? "✅" : "❌";
+  const legal = document.getElementById('legalConsent').checked ? "✅" : "❌";
+  
+  const message = `*📜 New Registry Inquiry*%0A%0A*Applicant Details:*%0A• Name: ${fullName}%0A• Email: ${email}%0A• Phone: ${phone}%0A%0A*Registration Details:*%0A• Type: ${regType}%0A• Title: ${title}%0A• Description: ${description}%0A%0A*Compliance Consents:*%0A• Accuracy: ${accuracy}%0A• Privacy: ${privacy}%0A• Legal Understanding: ${legal}%0A%0APlease initiate the registration process.`;
+  
+  // Replace with your actual WhatsApp number
+  const whatsappURL = `https://wa.me/919460478368?text=${encodeURIComponent(message)}`;
+  window.open(whatsappURL, '_blank');
+});
+</script>
+
+</body>
+</html>
